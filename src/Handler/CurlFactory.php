@@ -517,6 +517,16 @@ class CurlFactory implements CurlFactoryInterface
             }
         }
 
+        // DNS Cache Timeout
+        if (isset($options['dns_cache_timeout']) && is_numeric($options['dns_cache_timeout']) && $options['dns_cache_timeout'] >= -1) {
+            $conf[CURLOPT_DNS_CACHE_TIMEOUT] = (int) $options['dns_cache_timeout'];
+        }
+
+        // CURL default value is TRUE (always fresh connect)
+        if (isset($options['fresh_connect']) && is_bool($options['fresh_connect'])) {
+            $conf[\CURLOPT_FRESH_CONNECT] = $options['fresh_connect'];
+        }
+
         if (isset($options['connect_timeout'])) {
             $timeoutRequiresNoSignal |= $options['connect_timeout'] < 1;
             $conf[\CURLOPT_CONNECTTIMEOUT_MS] = $options['connect_timeout'] * 1000;
